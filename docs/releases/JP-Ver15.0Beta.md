@@ -28,19 +28,23 @@ SCP: Secret Laboratory **v15.0 Private Beta** に対応した日本語訳です�
 ### Windows・Linux・Steam Deck：ZIPを使う手動インストール
 
 1. **[JP-Ver15.0Beta.zip](https://github.com/hayabusa255/SCPSLTranslationJP/releases/download/JP-Ver15.0Beta/JP-Ver15.0Beta.zip)** をダウンロードし、解凍してください。
+
+   ![リリースの翻訳 ZIP を選ぶ](https://github.com/hayabusa255/SCPSLTranslationJP/assets/140249828/47f1eb3f-0004-4834-801a-248fd2f8a4d0)
+
 2. 解凍したファイルを **`JP-Ver15.0Beta` フォルダー**にまとめます。フォルダーの直下に `manifest.json` と翻訳用の `.txt` ファイルが入っている状態にしてください（フォルダーが二重にならないよう注意）。
 3. SteamのライブラリでSCP: Secret Laboratoryの**「管理」→「ローカルファイルを閲覧」**を開き、ゲームフォルダー内の `Translations` に、`JP-Ver15.0Beta` フォルダーを丸ごと配置します。
+
+   ![Steam でローカルファイルを開く](https://github.com/hayabusa255/SCPSLTranslationJP/assets/140249828/b7a3309b-cee3-44ac-92be-e97165cda390)
+   ![ゲームフォルダーを確認する](https://cdn.wikiwiki.jp/to/w/scpsl/FAQ/::attach/%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%B3%E3%82%B7%E3%83%A7%E3%83%83%E3%83%88%202023-09-10%20164322.png?rev=fa8748a3e2e5ad64e6c518908e3d01d1&t=20230910164350)
+
 4. 配置例（Windows）：
    ```text
    ...\SteamLibrary\steamapps\common\SCP Secret Laboratory\Translations\JP-Ver15.0Beta\manifest.json
    ```
 5. 過去の日本語訳が残っている場合は、必要に応じてバックアップを取ってから旧 `JP-Ver*` フォルダーを整理してください。ゲーム起動後、言語を**日本語**に設定して再起動してください。
 
-手動でのゲームフォルダーの開き方（参考画像）：
+   ![ゲーム内で日本語を選ぶ](https://github.com/user-attachments/assets/8602ba68-a914-4ff1-9ed2-99b7bc28076a)
 
-![Steamからゲームフォルダーを開く方法](https://github.com/hayabusa255/SCPSLTranslationJP/assets/140249828/b7a3309b-cee3-44ac-92be-e97165cda390)
-
-![ゲーム内の言語設定](https://github.com/user-attachments/assets/8602ba68-a914-4ff1-9ed2-99b7bc28076a)
 
 > Linux / Steam Deck向けの新しいネイティブ実行ファイルは提供していません。Linux環境では上記ZIPによる手動インストールをご利用ください。
 

@@ -9,6 +9,11 @@ on:
         description: 'リリースを（再）作成するタグ（例: JP-Ver15.0Beta）'
         required: true
         type: string
+      notes_only:
+        description: '公開済みリリースの本文だけを再生成（ZIP は変更しない）'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -40,24 +45,32 @@ jobs:
           fi
 
       - name: Set up .NET for translation tests only
+        if: inputs.notes_only != true
         uses: actions/setup-dotnet@v4
         with:
           global-json-file: global.json
 
       - name: Test translations
+        if: inputs.notes_only != true
         run: dotnet test SCPSLTranslationJP.slnx -c Release
 
       - name: Create translation ZIP
+        if: inputs.notes_only != true
         run: |
           cd JP
           zip -r "../$TAG.zip" *
 
-      - name: Validate translation ZIP and generate installation guide
+      - name: Validate translation ZIP
+        if: inputs.notes_only != true
         shell: bash
         run: |
           set -euo pipefail
           unzip -t "$TAG.zip"
           unzip -p "$TAG.zip" manifest.json | cmp - JP/manifest.json
+      - name: Generate installation guide
+        shell: bash
+        run: |
+          set -euo pipefail
           git show "$WORKFLOW_SHA:.github/scripts/release-notes.sh" | TAG="$TAG" REPO="$GITHUB_REPOSITORY" bash > notes.md
 
       - name: Use maintained v15 Private Beta release instructions
@@ -69,12 +82,20 @@ jobs:
           test -s notes.md
           grep -Fqx '## インストール方法' notes.md
 
-      - name: Verify release guide and publish translation ZIP
+      - name: Verify release guide and publish
         shell: bash
         run: |
           set -euo pipefail
           grep -Fqx '## インストール方法' notes.md
           grep -Fq 'https://apps.microsoft.com/detail/9NCQH8LDRLK5' notes.md
+          grep -Fq '47f1eb3f-0004-4834-801a-248fd2f8a4d0' notes.md
+          grep -Fq 'b7a3309b-cee3-44ac-92be-e97165cda390' notes.md
+          grep -Fq 'fa8748a3e2e5ad64e6c518908e3d01d1' notes.md
+          grep -Fq '8602ba68-a914-4ff1-9ed2-99b7bc28076a' notes.md
+          if [[ "${{ inputs.notes_only }}" == "true" ]]; then
+            gh release edit "$TAG" --notes-file notes.md
+            exit
+          fi
           title="$(echo "$TAG" | cut -c4-)日本語翻訳"
           # Never mark Beta translation packages as the latest stable release.
           if [[ "$TAG" == *Beta* || "$TAG" == *beta* ]]; then

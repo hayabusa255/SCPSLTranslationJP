@@ -53,8 +53,18 @@ cat <<'NOTES_EOF' | sed -e "s|__TAG__|${TAG}|g" -e "s|__REPO__|${REPO}|g"
 
 ### Windows・Linux・Steam Deck：ZIP で手動インストール
 1. [__TAG__.zip](https://github.com/__REPO__/releases/download/__TAG__/__TAG__.zip) を解凍し、`manifest.json` と翻訳ファイルが `__TAG__` フォルダーの直下に来るようにします。
+
+   ![リリースの翻訳 ZIP を選ぶ](https://github.com/hayabusa255/SCPSLTranslationJP/assets/140249828/47f1eb3f-0004-4834-801a-248fd2f8a4d0)
+
 2. Steam ライブラリでゲームの「管理」→「ローカルファイルを閲覧」を開き、`Translations` の下にそのフォルダーを置きます。
+
+   ![Steam でローカルファイルを開く](https://github.com/hayabusa255/SCPSLTranslationJP/assets/140249828/b7a3309b-cee3-44ac-92be-e97165cda390)
+   ![ゲームフォルダーを確認する](https://cdn.wikiwiki.jp/to/w/scpsl/FAQ/::attach/%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%B3%E3%82%B7%E3%83%A7%E3%83%83%E3%83%88%202023-09-10%20164322.png?rev=fa8748a3e2e5ad64e6c518908e3d01d1&t=20230910164350)
+
 3. ゲームを起動し、設定で「日本語」を選びます。必要に応じてゲームを再起動してください。
+
+   ![ゲーム内で日本語を選ぶ](https://github.com/user-attachments/assets/8602ba68-a914-4ff1-9ed2-99b7bc28076a)
+
 
 インストーラー本体は翻訳 ZIP に同梱していません。
 NOTES_EOF
