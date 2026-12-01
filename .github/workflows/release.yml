@@ -97,6 +97,12 @@ jobs:
             JP-Ver15.0Beta*|JP-Ver15.0beta*) grep -Fq '/docs/NowJapanese.png' notes.md ;;
             *) grep -Fq '8602ba68-a914-4ff1-9ed2-99b7bc28076a' notes.md ;;
           esac
+          if [[ "$TAG" != "JP-Ver15.0Beta" ]] &&
+             gh release view "$TAG" --json body --jq .body > existing-notes.md 2>/dev/null &&
+             grep -Fq '<summary>旧インストーラーの案内・画像（公開当時の記録）</summary>' existing-notes.md; then
+            # Do not regenerate a historical guide from the current generic template.
+            cp existing-notes.md notes.md
+          fi
           if [[ "${{ inputs.notes_only }}" == "true" ]]; then
             gh release edit "$TAG" --notes-file notes.md
             exit
