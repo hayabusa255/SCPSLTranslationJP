@@ -43,7 +43,11 @@ if [ -n "$prev" ]; then
   echo
 fi
 
-cat <<'NOTES_EOF' | sed -e "s|__TAG__|${TAG}|g" -e "s|__REPO__|${REPO}|g"
+language_image='https://github.com/user-attachments/assets/8602ba68-a914-4ff1-9ed2-99b7bc28076a'
+case "$TAG" in
+  JP-Ver15.0Beta*|JP-Ver15.0beta*) language_image="https://raw.githubusercontent.com/${REPO}/15e828777f7e385b57357a2687a540107caac88d/docs/NowJapanese.png" ;;
+esac
+cat <<'NOTES_EOF' | sed -e "s|__TAG__|${TAG}|g" -e "s|__REPO__|${REPO}|g" -e "s|__LANGUAGE_IMAGE__|${language_image}|g"
 ## インストール方法
 
 ### Windows 11（x64）：インストーラーを使う
@@ -63,7 +67,7 @@ cat <<'NOTES_EOF' | sed -e "s|__TAG__|${TAG}|g" -e "s|__REPO__|${REPO}|g"
 
 3. ゲームを起動し、設定で「日本語」を選びます。必要に応じてゲームを再起動してください。
 
-   ![ゲーム内で日本語を選ぶ](https://github.com/user-attachments/assets/8602ba68-a914-4ff1-9ed2-99b7bc28076a)
+   ![ゲーム内で日本語を選ぶ](__LANGUAGE_IMAGE__)
 
 
 インストーラー本体は翻訳 ZIP に同梱していません。

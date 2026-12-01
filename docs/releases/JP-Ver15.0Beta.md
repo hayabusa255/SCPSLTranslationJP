@@ -28,23 +28,26 @@ SCP: Secret Laboratory **v15.0 Private Beta** に対応した日本語訳です�
 ### Windows・Linux・Steam Deck：ZIPを使う手動インストール
 
 1. **[JP-Ver15.0Beta.zip](https://github.com/hayabusa255/SCPSLTranslationJP/releases/download/JP-Ver15.0Beta/JP-Ver15.0Beta.zip)** をダウンロードし、解凍してください。
-
-   ![リリースの翻訳 ZIP を選ぶ](https://github.com/hayabusa255/SCPSLTranslationJP/assets/140249828/47f1eb3f-0004-4834-801a-248fd2f8a4d0)
-
 2. 解凍したファイルを **`JP-Ver15.0Beta` フォルダー**にまとめます。フォルダーの直下に `manifest.json` と翻訳用の `.txt` ファイルが入っている状態にしてください（フォルダーが二重にならないよう注意）。
 3. SteamのライブラリでSCP: Secret Laboratoryの**「管理」→「ローカルファイルを閲覧」**を開き、ゲームフォルダー内の `Translations` に、`JP-Ver15.0Beta` フォルダーを丸ごと配置します。
-
-   ![Steam でローカルファイルを開く](https://github.com/hayabusa255/SCPSLTranslationJP/assets/140249828/b7a3309b-cee3-44ac-92be-e97165cda390)
-   ![ゲームフォルダーを確認する](https://cdn.wikiwiki.jp/to/w/scpsl/FAQ/::attach/%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%B3%E3%82%B7%E3%83%A7%E3%83%83%E3%83%88%202023-09-10%20164322.png?rev=fa8748a3e2e5ad64e6c518908e3d01d1&t=20230910164350)
-
 4. 配置例（Windows）：
    ```text
    ...\SteamLibrary\steamapps\common\SCP Secret Laboratory\Translations\JP-Ver15.0Beta\manifest.json
    ```
 5. 過去の日本語訳が残っている場合は、必要に応じてバックアップを取ってから旧 `JP-Ver*` フォルダーを整理してください。ゲーム起動後、言語を**日本語**に設定して再起動してください。
 
-   ![ゲーム内で日本語を選ぶ](https://github.com/user-attachments/assets/8602ba68-a914-4ff1-9ed2-99b7bc28076a)
+手動でのゲームフォルダーの開き方（参考画像）：
 
+![Steamからゲームフォルダーを開く方法](https://github.com/hayabusa255/SCPSLTranslationJP/assets/140249828/b7a3309b-cee3-44ac-92be-e97165cda390)
+
+![v15 β版の表示言語設定](https://raw.githubusercontent.com/hayabusa255/SCPSLTranslationJP/15e828777f7e385b57357a2687a540107caac88d/docs/NowJapanese.png)
+
+<details>
+<summary>従来の言語設定画面（参考）</summary>
+
+![ゲーム内の言語設定](https://github.com/user-attachments/assets/8602ba68-a914-4ff1-9ed2-99b7bc28076a)
+
+</details>
 
 > Linux / Steam Deck向けの新しいネイティブ実行ファイルは提供していません。Linux環境では上記ZIPによる手動インストールをご利用ください。
 
@@ -52,4 +55,18 @@ SCP: Secret Laboratory **v15.0 Private Beta** に対応した日本語訳です�
 
 ベータ版につき、誤訳・不自然な表現・表示崩れが残っている可能性があります。見つけた場合は[GitHub Issues](https://github.com/hayabusa255/SCPSLTranslationJP/issues)などでご報告ください。
 
-**v15.0 Private Beta のゲーム本体への適用検証はまだ完了していません。**
+**インストーラーのWindows実機起動は確認済みですが、v15.0 Private Betaのゲーム本体への適用検証はまだ完了していません。**
+
+<details>
+<summary>旧インストーラーの案内・画像（公開当時の記録）</summary>
+
+> ここは当時の記録です。現在は EXE の配布を終了しています。上の Microsoft Store または手動導入の案内をご利用ください。
+
+### 新しいWindowsインストーラー
+- **C++/WinRT（WinUI 3）＋Rustのネイティブ版**に変更。約26MBの単一EXE
+- Windows App Runtime・.NET・WebView2の**事前インストールは不要**。必要なWinUIファイルは初回起動時にアプリ専用領域へ展開されます
+- Steamのゲームフォルダーを自動検出。手動でのフォルダー選択にも対応
+- **更新履歴から安定版・Beta版を選び、バージョンを切り替え可能**
+- 以前の翻訳版から切り替える際は、確認ダイアログを表示
+
+</details>
