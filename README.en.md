@@ -35,55 +35,14 @@ Welcome to the Japanese translation project for SCP: Secret Laboratory (SCPSL). 
 
     Restarting the game is recommended to fully apply the translation files.
 
-## Installer Installation
+## Installer (Windows 11 x64)
 
-### Windows
+1. [Get the Japanese translation installer from Microsoft Store](https://apps.microsoft.com/detail/9NCQH8LDRLK5?gl=JP&hl=ja-JP).
+2. Exit the game and open the installer. If it does not detect your Steam game folder, select it manually.
+3. To install a specific translation from the update history, select its release tag. For a beta, switch the filter to Beta/Preview or All first.
+4. Select Japanese in the game settings and restart the game.
 
-1. **Download `SCPSL.exe`**:
-![image](https://github.com/hayabusa255/SCPSLTranslationJP/assets/140249828/6f6a1a08-de22-4e60-ad33-b2af9acf1416)
-
-2. **Run `SCPSL.exe`**:
- Double-click `SCPSL.exe`.
-![SCPSL.exe](https://github.com/hayabusa255/SCPSLTranslationJP/assets/140249828/a69c5917-356e-464e-ade4-c4008316bede)
-
- A screen like this appears when you click it. Choose **More info**, then run it.
-
- The administrator prompt below appears only when the Steam folder is not writable. If it shows up, allow it (Yes). You do not need to run the installer as administrator every time.
-
-![Run as Admin](https://github.com/hayabusa255/SCPSLTranslationJP/assets/140249828/e31991a3-6f39-48d6-8e6f-f9073c95b52c)
-
-3. **Change the language in the in-game settings**:
-  ![Language Settings](./docs/NowJapanese.png)
-
-Restarting the game is recommended to fully apply the translation files.
-
-### Linux / Steam Deck
-
-1. **Download `SCPSL-linux-x64`** from the [Releases page](https://github.com/hayabusa255/SCPSLTranslationJP/releases) (on Steam Deck, use Desktop Mode).
-2. **Make it executable and run it**:
- Open a terminal (Konsole on Steam Deck) in the download folder and run:
- ```sh
- chmod +x SCPSL-linux-x64 && ./SCPSL-linux-x64
- ```
- SCP: Secret Laboratory installed through Steam (native / Flatpak / Snap / Steam Deck) is detected automatically. If it is not found, you can enter the game folder path.
-3. **Change the language in the in-game settings**:
- Restarting the game is recommended to fully apply the translation files.
-
-### Main installer options
-
-| Option | Description |
-|---|---|
-| `--game-dir <path>` | Specify the game folder |
-| `-y` / `--yes` | Skip confirmations |
-| `--force` | Reinstall even if up to date |
-| `--dry-run` | Show what would be done without writing anything |
-| `--no-pause` | Do not wait for a key press on exit |
-| `-h` / `--help` | Show help |
-
-If an old Japanese translation folder is found, the installer asks before deleting it.
-
-**The installer automatically downloads and installs the latest Japanese translation. If you have already downloaded it from GitHub before, reuse that download.**
-**It will also update the translation automatically.**
+GitHub provides translation ZIPs. For Linux, Steam Deck, or Windows without the Store, use the illustrated manual steps above. See [Downloads and code signing](docs/DOWNLOADS.md).
 
 ### Project Contributors
 

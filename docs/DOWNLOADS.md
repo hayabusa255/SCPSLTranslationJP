@@ -1,27 +1,17 @@
 # SCPSLTranslationJP — Downloads and code signing
 
-This is the public download page for the open-source Japanese localization and native Windows installer for SCP: Secret Laboratory.
+## Windows 11 (x64): Microsoft Store installer
 
-## Windows native installer
-- [Download the latest stable Windows SCPSL.exe](https://github.com/hayabusa255/SCPSLTranslationJP/releases/download/JP-Ver14.2Fix/SCPSL.exe)
-- [Download the v15.0 Private Beta Windows SCPSL.exe](https://github.com/hayabusa255/SCPSLTranslationJP/releases/download/JP-Ver15.0Beta/SCPSL.exe)
-- [Browse all published releases](https://github.com/hayabusa255/SCPSLTranslationJP/releases)
-
-The Windows installer is a single self-contained x64 executable. It detects Steam game installations, retrieves Japanese-language translation files from GitHub Releases and installs the selected stable or beta translation into the game's Translations directory. The launcher includes its WinUI runtime and does not require separate .NET or Windows App Runtime setup.
+[Get the Japanese translation installer from Microsoft Store](https://apps.microsoft.com/detail/9NCQH8LDRLK5?gl=JP&hl=ja-JP). Exit SCP: Secret Laboratory, open the installer, and select the game's Steam folder if it is not detected. To install a specific version, choose it from the update history. For a beta, enable the Beta/Preview or All filter first.
 
 ## Manual ZIP installation (Windows / Linux / Steam Deck)
-- [Latest stable translation ZIP](https://github.com/hayabusa255/SCPSLTranslationJP/releases/download/JP-Ver14.2Fix/JP-Ver14.2Fix.zip)
-- [v15.0 Private Beta translation ZIP](https://github.com/hayabusa255/SCPSLTranslationJP/releases/download/JP-Ver15.0Beta/JP-Ver15.0Beta.zip)
 
-Extract the ZIP into a folder named after the release tag (for example JP-Ver15.0Beta), place that folder in SCP Secret Laboratory/Translations, select Japanese in the game's language settings, and restart the game. Exit the game before replacing translation files. To uninstall, switch the game to another language and delete only the corresponding JP-Ver* translation folder.
+- [Stable translation ZIP and guide (14.2Fix)](https://github.com/hayabusa255/SCPSLTranslationJP/releases/tag/JP-Ver14.2Fix)
+- [Private Beta 3 translation ZIP and guide](https://github.com/hayabusa255/SCPSLTranslationJP/releases/tag/JP-Ver15.0Beta3)
+- [All translation releases](https://github.com/hayabusa255/SCPSLTranslationJP/releases), including the [original v15 Private Beta](https://github.com/hayabusa255/SCPSLTranslationJP/releases/tag/JP-Ver15.0Beta)
 
-## Code signing policy
-Current status (2026-11-19): **Windows executables are not yet signed**. SignPath Foundation signing is not active. A separate Microsoft Store MSIX build is being developed, but has not yet been certified or published. If SignPath Foundation signing is approved in the future, signed builds will use the following attribution: **Free code signing provided by SignPath.io, certificate by SignPath Foundation.** Signing has not been activated and we do not represent unsigned downloads as signed.
+Download the ZIP for your game version. Exit the game, extract the archive into a folder named after the release tag, and place the folder in `SCP Secret Laboratory/Translations`. Select Japanese in the game settings and restart. To remove a translation, switch the game to another language and remove only the corresponding translation folder.
 
-See the full [Code signing policy](CODE_SIGNING_POLICY.md) and [Privacy policy](PRIVACY_POLICY.md). Unsigned executables may be restricted by Windows Smart App Control; users should not disable operating-system protection just to run the installer. The manual translation ZIP is an alternative.
+## Code signing
 
-Project repository: https://github.com/hayabusa255/SCPSLTranslationJP
-
-## Microsoft Store MSIX (in development)
-
-A separate Store MSIX build is being tested. Microsoft Store signs submitted MSIX packages after certification; this does **not** sign the standalone GitHub SCPSL.exe. There is currently no published Microsoft Store listing. See [Store MSIX build instructions](../NativeStoreMSIX/README.md).
+Microsoft signs the published Store MSIX. Older stand-alone Windows executables were unsigned and are no longer attached to the translation releases. SignPath Foundation signing is not active. See the [Code signing policy](CODE_SIGNING_POLICY.md), [Privacy policy](PRIVACY_POLICY.md) and [Store MSIX build instructions](../NativeStoreMSIX/README.md).

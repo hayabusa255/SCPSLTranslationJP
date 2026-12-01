@@ -102,4 +102,4 @@ SCP: Secret Laboratory、原文、名称、関連アセットの権利は各権�
 - [Code signing policy](docs/CODE_SIGNING_POLICY.md)
 - [Privacy policy](docs/PRIVACY_POLICY.md)
 
-**Code-signing status:** The standalone GitHub Windows EXE is currently unsigned. A separate Microsoft Store MSIX build is in development; it has **not yet been published or certified** by Microsoft. SignPath Foundation signing is not active. See the [Store MSIX build instructions](NativeStoreMSIX/README.md).
+**署名について：** [Microsoft Store で公開中の MSIX](https://apps.microsoft.com/detail/9NCQH8LDRLK5?gl=JP&hl=ja-JP)は Microsoft が署名しています。以前 GitHub で配布していた単体 EXE は未署名で、現在は翻訳リリースに同梱していません。SignPath Foundation による署名は未導入です。[Store MSIX のビルド手順](NativeStoreMSIX/README.md)。

@@ -1,6 +1,6 @@
 # Code signing policy — SCPSLTranslationJP
 
-Status on 2026-11-19: **SignPath Foundation signing is not active; current standalone Windows downloads are unsigned. A Microsoft Store MSIX build is in development, but not yet certified.** The project must not claim that current binaries have a SignPath signature or that SignPath Foundation has approved it.
+The [published Microsoft Store installer](https://apps.microsoft.com/detail/9NCQH8LDRLK5?gl=JP&hl=ja-JP) uses a Microsoft-signed MSIX. SignPath Foundation signing is not active; older stand-alone Windows executables were unsigned and are no longer distributed with translation releases.
 
 ## Intended code-signing attribution
 If the application is approved and code signing is activated, the following required attribution will apply to signed releases:
@@ -26,10 +26,10 @@ Installer code is licensed under MIT; translation files are licensed separately 
 ## Releases, privacy and removal
 - [Download page](DOWNLOADS.md)
 - [Privacy policy](PRIVACY_POLICY.md)
-- The application is portable and does not require a system-wide installer. To remove it, delete SCPSL.exe, the app-specific LOCALAPPDATA runtime cache, and any language folders the user chooses to remove. See the privacy policy for details.
+- To remove the current Microsoft Store installer, uninstall it from Windows Settings. The translation files are installed separately in the game folder; see the download page for manual removal.
 
-Any future signed release will clearly identify its signing status and publish a checksum. Existing unsigned releases remain unsigned unless they are rebuilt and signed under the approved policy.
+Any future SignPath-signed stand-alone release will identify its signing status and publish a checksum. Microsoft Store signing does not extend to older stand-alone Windows executables.
 
 ## Microsoft Store distribution
 
-The separate [Store MSIX build](../NativeStoreMSIX/README.md) is intended for Microsoft Store certification. If accepted, the Store signs the MSIX package; it does not sign or replace the existing standalone GitHub EXE. The Store package is not yet published.
+The [Store MSIX build](../NativeStoreMSIX/README.md) is available through the [Microsoft Store listing](https://apps.microsoft.com/detail/9NCQH8LDRLK5?gl=JP&hl=ja-JP). Microsoft signs the distributed MSIX; it does not sign the old stand-alone EXE.
