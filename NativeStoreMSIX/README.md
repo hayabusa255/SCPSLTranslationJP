@@ -1,6 +1,6 @@
 # Microsoft Store (MSIX) build
 
-This is a separate **Store-only** packaging pipeline for the native C++/WinUI 3 + Rust translation installer. The GitHub release SCPSL.exe remains unchanged: it is a standalone launcher and **is not signed** by the Store. The Store signs **only** the submitted MSIX package after certification.
+This is a separate **Store-only** packaging pipeline for the native C++/WinUI 3 + Rust translation installer. Translation releases link to the [Microsoft Store installer](https://apps.microsoft.com/detail/9NCQH8LDRLK5?gl=JP&hl=ja-JP) rather than attaching the standalone launcher. The Store signs **only** the submitted MSIX package after certification.
 
 ## Partner Center setup
 

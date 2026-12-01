@@ -43,50 +43,18 @@ if [ -n "$prev" ]; then
   echo
 fi
 
-cat <<'NOTES_EOF' | sed "s/__TAG__/${TAG}/g"
+cat <<'NOTES_EOF' | sed -e "s|__TAG__|${TAG}|g" -e "s|__REPO__|${REPO}|g"
 ## インストール方法
-1. **__TAG__.zipをダウンロード**：
-   [![image](https://github.com/hayabusa255/SCPSLTranslationJP/assets/140249828/47f1eb3f-0004-4834-801a-248fd2f8a4d0)]()
-2. **__TAG__.zipを解凍する**：
-   必ず解凍してください。
-3. **ディレクトリに解凍した__TAG__フォルダごと入れる**：
-   `\SteamLibrary\steamapps\common\SCP Secret Laboratory\Translations` に解凍した__TAG__フォルダごと入れてください。ディレクトリの開き方はSteamを開いて以下の画像のようにして開きます。
-   [![image](https://github.com/hayabusa255/SCPSLTranslationJP/assets/140249828/b7a3309b-cee3-44ac-92be-e97165cda390)]()
 
-   [![image](https://cdn.wikiwiki.jp/to/w/scpsl/FAQ/::attach/%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%B3%E3%82%B7%E3%83%A7%E3%83%83%E3%83%88%202023-09-10%20164322.png?rev=fa8748a3e2e5ad64e6c518908e3d01d1&t=20230910164350)]()
-4. **ゲーム内設定から言語を変更する**：
-   [![image](https://github.com/user-attachments/assets/8602ba68-a914-4ff1-9ed2-99b7bc28076a)]()
-   翻訳ファイルを完全に適用するためにゲームを再起動することを推奨します。
+### Windows 11（x64）：インストーラーを使う
+1. ゲームを終了し、[Microsoft Store の日本語翻訳インストーラー](https://apps.microsoft.com/detail/9NCQH8LDRLK5?gl=JP&hl=ja-JP)を入手して起動します。
+2. Steam のゲームフォルダーが自動検出されない場合は、手動で選択します。
+3. 「更新履歴」を開き、ベータ版は「Beta・プレビュー版」または「すべて」を表示します。このリリースの `__TAG__` を選んで「このバージョンをインストール」を押します。
 
-## インストーラーを使用するインストール方法
-### Windows
-1. **SCPSL.exeをダウンロード** ：
-    ![image](https://github.com/hayabusa255/SCPSLTranslationJP/assets/140249828/6f6a1a08-de22-4e60-ad33-b2af9acf1416)
-2. **SCPSL.exeを実行**：
-    SCPSL.exeをダブルクリックします。
-    ![SCPSL.exe](https://github.com/hayabusa255/SCPSLTranslationJP/assets/140249828/a69c5917-356e-464e-ade4-c4008316bede)
-    クリックするとこのような画面が表示されます。詳細情報より、実行を選択して実行します。
+### Windows・Linux・Steam Deck：ZIP で手動インストール
+1. [__TAG__.zip](https://github.com/__REPO__/releases/download/__TAG__/__TAG__.zip) を解凍し、`manifest.json` と翻訳ファイルが `__TAG__` フォルダーの直下に来るようにします。
+2. Steam ライブラリでゲームの「管理」→「ローカルファイルを閲覧」を開き、`Translations` の下にそのフォルダーを置きます。
+3. ゲームを起動し、設定で「日本語」を選びます。必要に応じてゲームを再起動してください。
 
-    Steamフォルダに書き込めないときだけ、次のような管理者権限の確認が表示されます。表示されたら、許可（はい）を選択してください。
-    ![Run as Admin](https://github.com/hayabusa255/SCPSLTranslationJP/assets/140249828/e31991a3-6f39-48d6-8e6f-f9073c95b52c)
-3. **ゲーム内設定から言語を変更する**：
-    [![image](https://github.com/user-attachments/assets/8602ba68-a914-4ff1-9ed2-99b7bc28076a)]()
-
-    翻訳ファイルを完全に適用するためにゲームを再起動することを推奨します。
-
-### Linux / Steam Deck
-1. **SCPSL-linux-x64をダウンロード**
-2. **実行権限を付けて実行**：
-   ダウンロードしたフォルダで、端末（Steam Deck ではデスクトップモードのKonsole）から次を実行します。
-   ```sh
-   chmod +x SCPSL-linux-x64 && ./SCPSL-linux-x64
-   ```
-   Steam（通常版 / Flatpak / Snap / Steam Deck）のSCPSLは自動で検出されます。見つからないときはゲームフォルダのパスを入力できます。
-3. **ゲーム内設定から言語を変更する**：
-   翻訳ファイルを完全に適用するためにゲームを再起動することを推奨します。
-
-主なオプション：`--game-dir <パス>`（ゲームフォルダを指定）、`--dry-run`（書き込まずに内容だけ確認）、`-y` / `--yes`（確認を省略）、`--force`（再インストール）、`-h` / `--help`。
-
-**※インストーラーは最新版の日本語訳を自動で取得してインストールします。githubで一度でもダウンロードした事がある場合それを再利用しましょう。**
-**更新時も自動で更新してくれます。**
+インストーラー本体は翻訳 ZIP に同梱していません。
 NOTES_EOF

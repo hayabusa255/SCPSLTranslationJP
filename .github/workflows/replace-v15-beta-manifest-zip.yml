@@ -2,10 +2,6 @@ name: Replace v15 Private Beta translation ZIP after manifest change
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/replace-v15-beta-manifest-zip.yml'
 
 permissions:
   contents: write
@@ -52,8 +48,7 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/releases/tags/$BETA_TAG" > beta-before.json
           jq -e '.prerelease == true and .draft == false' beta-before.json
           jq -e --arg tag "$BETA_TAG" '.assets | any(.name == ($tag + ".zip"))' beta-before.json
-          jq -e '.assets | any(.name == "SCPSL.exe")' beta-before.json
-          jq -S '{tag_name,name,body,draft,prerelease,installer:(.assets[] | select(.name == "SCPSL.exe") | {id,size,digest})}' beta-before.json > stable-release-metadata-before.json
+          jq -S '{tag_name,name,body,draft,prerelease,other_assets:[.assets[] | select(.name != "JP-Ver15.0Beta.zip") | {id,name,size,digest}]}' beta-before.json > stable-release-metadata-before.json
 
       - name: Rebuild only the translation ZIP from updated JP folder
         shell: bash
@@ -84,9 +79,9 @@ jobs:
         run: |
           set -euo pipefail
           gh api "repos/$GITHUB_REPOSITORY/releases/tags/$BETA_TAG" > beta-after.json
-          jq -S '{tag_name,name,body,draft,prerelease,installer:(.assets[] | select(.name == "SCPSL.exe") | {id,size,digest})}' beta-after.json > stable-release-metadata-after.json
+          jq -S '{tag_name,name,body,draft,prerelease,other_assets:[.assets[] | select(.name != "JP-Ver15.0Beta.zip") | {id,name,size,digest}]}' beta-after.json > stable-release-metadata-after.json
           diff -u stable-release-metadata-before.json stable-release-metadata-after.json
           digest="sha256:$(sha256sum "$BETA_TAG.zip" | cut -d' ' -f1)"
           jq -e --arg tag "$BETA_TAG" --arg digest "$digest" \
             '.assets[] | select(.name == ($tag + ".zip")) | .digest == $digest' beta-after.json
-          echo 'Updated Beta translation ZIP; original tag, notes, prerelease status and SCPSL.exe preserved.'
+          echo 'Updated Beta translation ZIP; original tag, notes, prerelease status and other assets preserved.'

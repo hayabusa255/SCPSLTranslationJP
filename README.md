@@ -34,12 +34,8 @@ SCP: Secret Laboratory (SCPSL) の日本語翻訳プロジェクトへようこ�
     翻訳ファイルを完全に適用するためにゲームを再起動することを推奨します。
 ## インストーラーを使用するインストール方法
 
-### Windows 11 / Windows x64
-リリースページの **`SCPSL.exe`** をダウンロードして起動してください。
-
-現在のインストーラーは **C++/WinRT（WinUI 3）＋Rust** で作られたネイティブ版です。以前の.NET版と異なり、Windows App Runtime、.NET、WebView2の追加インストールは不要です。単一EXE（約26MB）の中に必要なランタイムが含まれ、初回起動時にアプリ専用フォルダーに展開されます。
-
-1. [Releases](https://github.com/hayabusa255/SCPSLTranslationJP/releases)から `SCPSL.exe` をダウンロードします。
+### Windows 11（x64）
+1. [Microsoft Store から日本語翻訳インストーラーを入手](https://apps.microsoft.com/detail/9NCQH8LDRLK5?gl=JP&hl=ja-JP)します。GitHub Releases では翻訳 ZIP を配布しています。
 2. ゲームを終了してから起動します。SteamのSCP: Secret Laboratory保存先が自動検出されない場合は、手動でゲームフォルダーを選択します。
 3. 「更新履歴とバージョン切り替え」から、**安定版・Beta版**の日本語訳を選択して導入できます。既存版から切り替えるときは確認ダイアログが表示されます。
 4. ゲーム内の言語設定を日本語に変更してください。適用後はゲームの再起動を推奨します。

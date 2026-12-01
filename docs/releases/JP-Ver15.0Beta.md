@@ -12,19 +12,12 @@ SCP: Secret Laboratory **v15.0 Private Beta** に対応した日本語訳です�
 - **用語を統一**：キーカード、陣営名、「駆け足」「手榴弾」、バッジ名などの表記を調整
 - 翻訳チェッカーの整備、翻訳エディタなど開発ツールの改善
 
-### 新しいWindowsインストーラー
-- **C++/WinRT（WinUI 3）＋Rustのネイティブ版**に変更。約26MBの単一EXE
-- Windows App Runtime・.NET・WebView2の**事前インストールは不要**。必要なWinUIファイルは初回起動時にアプリ専用領域へ展開されます
-- Steamのゲームフォルダーを自動検出。手動でのフォルダー選択にも対応
-- **更新履歴から安定版・Beta版を選び、バージョンを切り替え可能**
-- 以前の翻訳版から切り替える際は、確認ダイアログを表示
-
 ## インストール方法
 
 ### Windows：インストーラーを使う方法（推奨）
 
 1. **SCP: Secret Laboratoryを終了**してください。
-2. このページの **[SCPSL.exe](https://github.com/hayabusa255/SCPSLTranslationJP/releases/download/JP-Ver15.0Beta/SCPSL.exe)** をダウンロードし、ダブルクリックして起動します。追加の.NETやWindows App Runtimeのインストールは不要です。
+2. [Microsoft Store の日本語翻訳インストーラー](https://apps.microsoft.com/detail/9NCQH8LDRLK5?gl=JP&hl=ja-JP)を Windows 11（x64）で入手し、起動します。
 3. ゲームの保存先を確認してください。自動検出されない場合は、**「インストール先」→「フォルダーを参照」**から `SCP Secret Laboratory` フォルダーを選択します。
 4. **「更新履歴」**を開き、表示を **「Beta・プレビュー版」** または **「すべて」** に切り替えます。
 5. **`JP-Ver15.0Beta`** を展開し、**「このバージョンをインストール」**を押します。確認ダイアログが表示されたら、対象版を確認して **「切り替える」** を押してください。
@@ -55,4 +48,4 @@ SCP: Secret Laboratory **v15.0 Private Beta** に対応した日本語訳です�
 
 ベータ版につき、誤訳・不自然な表現・表示崩れが残っている可能性があります。見つけた場合は[GitHub Issues](https://github.com/hayabusa255/SCPSLTranslationJP/issues)などでご報告ください。
 
-**インストーラーのWindows実機起動は確認済みですが、v15.0 Private Betaのゲーム本体への適用検証はまだ完了していません。**
+**v15.0 Private Beta のゲーム本体への適用検証はまだ完了していません。**
